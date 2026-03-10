@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Modern Stack: 4 Revolutionary Tracking Technologies (2026)</title>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 40px;
+            padding: 60px;
+            margin: 40px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .header h1 {
+            font-size: 4.5rem;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            color: #94a3b8;
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+            line-height: 1.8;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-stat {
+            text-align: center;
+        }
+
+        .header-stat .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        .header-stat .label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Tech Grid */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .tech-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 30px;
+            padding: 40px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-10px);
+            border-color: #60a5fa;
+            box-shadow: 0 20px 40px rgba(96, 165, 250, 0.2);
+        }
+
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6);
+            transform: scaleX(0);
+            transition: transform 0.5s;
+        }
+
+        .tech-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .tech-icon {
+            font-size: 3rem;
+            margin-bottom: 25px;
+        }
+
+        .tech-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .tech-accuracy {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(72, 187, 120, 0.2);
+            border: 1px solid #48bb78;
+            border-radius: 50px;
+            color: #48bb78;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .tech-preview {
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .explore-btn {
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .explore-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(96, 165, 250, 0.4);
+        }
+
+        /* NEW: Integrated Workflow Section */
+        .workflow-section {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 40px;
+            padding: 60px;
+            margin: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .workflow-section h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .workflow-section > p {
+            color: #94a3b8;
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+            max-width: 800px;
+        }
+
+        .workflow-toggle {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .workflow-btn {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #94a3b8;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .workflow-btn:hover {
+            background: rgba(96, 165, 250, 0.2);
+            border-color: #60a5fa;
+            color: white;
+        }
+
+        .workflow-btn.active {
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .workflow-visual {
+            background: rgba(0,0,0,0.3);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .workflow-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .workflow-step-item {
+            text-align: center;
+            width: 180px;
+            position: relative;
+        }
+
+        .step-indicator {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            position: relative;
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        .workflow-step-item:hover .step-indicator {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(96, 165, 250, 0.5);
+        }
+
+        .step-label {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .step-tech {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .step-connector {
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6);
+            margin: 0 20px;
+            position: relative;
+            top: -40px;
+        }
+
+        .workflow-details {
+            background: rgba(255,255,255,0.02);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 50px;
+            border-left: 4px solid #60a5fa;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .detail-row:hover {
+            background: rgba(96, 165, 250, 0.1);
+            transform: translateX(10px);
+        }
+
+        .detail-tech {
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        .detail-desc {
+            color: #94a3b8;
+        }
+
+        .detail-result {
+            color: #48bb78;
+            font-weight: 600;
+        }
+
+        .workflow-result {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, rgba(96, 165, 250, 0.1) 0%, rgba(167, 139, 250, 0.1) 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .result-card i {
+            font-size: 3rem;
+            color: #60a5fa;
+            margin-bottom: 20px;
+        }
+
+        .result-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .result-card p {
+            color: #94a3b8;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 40px 0;
+            margin: 40px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, #60a5fa, #a78bfa, #f472b6);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin: 40px 0;
+            width: 50%;
+        }
+
+        .timeline-item.left {
+            left: 0;
+            padding-right: 50px;
+        }
+
+        .timeline-item.right {
+            left: 50%;
+            padding-left: 50px;
+        }
+
+        .timeline-content {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: #0f172a;
+            max-width: 1000px;
+            margin: 50px auto;
+            border-radius: 40px;
+            padding: 50px;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.1);
+            animation: modalSlide 0.5s ease;
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #94a3b8;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: white;
+        }
+
+        /* Step-by-step */
+        .step-container {
+            margin: 40px 0;
+        }
+
+        .step {
+            display: flex;
+            gap: 25px;
+            margin: 30px 0;
+            padding: 25px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 20px;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .step:hover {
+            background: rgba(96, 165, 250, 0.1);
+            border-color: #60a5fa;
+            transform: translateX(10px);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .step-content p {
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        .step-content ul {
+            margin-top: 10px;
+            padding-left: 20px;
+            color: #94a3b8;
+        }
+
+        .step-content li {
+            margin: 8px 0;
+        }
+
+        /* Charts Section */
+        .charts-section {
+            margin: 80px 0;
+        }
+
+        .chart-container {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 30px;
+            padding: 30px;
+            height: 400px;
+            margin: 30px 0;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        /* Accuracy Meter */
+        .accuracy-meter {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 15px;
+        }
+
+        .meter-label {
+            width: 150px;
+            font-weight: 600;
+        }
+
+        .meter-bar {
+            flex: 1;
+            height: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #60a5fa, #a78bfa);
+            border-radius: 10px;
+            transition: width 1s;
+        }
+
+        .meter-value {
+            width: 80px;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .tech-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .workflow-steps {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .step-connector {
+                display: none;
+            }
+            
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 70px !important;
+            }
+            
+            .header h1 {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header" data-aos="fade-up">
+            <h1>The Modern Stack: 4 Revolutionary Technologies</h1>
+            <p>In 2026, offline-to-online tracking has evolved into a sophisticated multi-layered stack. These four technologies work together to achieve 95-98% accuracy in tracking devices without user action, bypassing all privacy restrictions including MAC randomization.</p>
+            <div class="header-stats">
+                <div class="header-stat">
+                    <div class="number">98.2%</div>
+                    <div class="label">Max Accuracy</div>
+                </div>
+                <div class="header-stat">
+                    <div class="number">4</div>
+                    <div class="label">Technologies</div>
+                </div>
+                <div class="header-stat">
+                    <div class="number">60-70%</div>
+                    <div class="label">Telco Coverage</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accuracy Comparison Chart -->
+        <div class="chart-container" data-aos="fade-up">
+            <canvas id="accuracyChart"></canvas>
+        </div>
+
+        <!-- Tech Grid -->
+        <div class="tech-grid" id="tech-grid">
+            <!-- RF Fingerprinting -->
+            <div class="tech-card" data-aos="fade-right">
+                <div class="tech-icon">📡</div>
+                <div class="tech-title">RF Fingerprinting</div>
+                <div class="tech-accuracy">98.2% Accuracy</div>
+                <div class="tech-preview">
+                    Uses hardware-level unique identifiers like Carrier Frequency Offset (CFO) and I/Q imbalance - microscopic manufacturing imperfections that are unique to each device and never change.
+                </div>
+                <button class="explore-btn" onclick="openModal('rf')">
+                    <i class="fas fa-microscope"></i> Explore Technology
+                </button>
+            </div>
+
+            <!-- Deep Learning Clustering -->
+            <div class="tech-card" data-aos="fade-left">
+                <div class="tech-icon">🧠</div>
+                <div class="tech-title">Deep Learning Clustering</div>
+                <div class="tech-accuracy">97.5% Accuracy</div>
+                <div class="tech-preview">
+                    CNN-LSTM neural networks analyze signal patterns, timing, and sequences to cluster different random MAC addresses that belong to the same physical device.
+                </div>
+                <button class="explore-btn" onclick="openModal('dl')">
+                    <i class="fas fa-brain"></i> Explore Technology
+                </button>
+            </div>
+
+            <!-- Telco Integration -->
+            <div class="tech-card" data-aos="fade-right">
+                <div class="tech-icon">📱</div>
+                <div class="tech-title">Telco Integration</div>
+                <div class="tech-accuracy">100% Verified (60-70% Coverage)</div>
+                <div class="tech-preview">
+                    Deterministic matching with telecom operators (Jio/Airtel/VI) in privacy-safe clean rooms. Matches mall device fingerprints with actual subscriber data.
+                </div>
+                <button class="explore-btn" onclick="openModal('telco')">
+                    <i class="fas fa-building"></i> Explore Technology
+                </button>
+            </div>
+
+            <!-- Server-side Tracking -->
+            <div class="tech-card" data-aos="fade-left">
+                <div class="tech-icon">🔄</div>
+                <div class="tech-title">Server-side Tracking</div>
+                <div class="tech-accuracy">95%+ Attribution</div>
+                <div class="tech-preview">
+                    Conversion APIs (Meta, Google) send data server-to-server, bypassing ad blockers and browser restrictions. Ensures 95%+ data capture.
+                </div>
+                <button class="explore-btn" onclick="openModal('server')">
+                    <i class="fas fa-server"></i> Explore Technology
+                </button>
+            </div>
+        </div>
+
+        <!-- NEW: Integrated Workflow Section -->
+        <div class="workflow-section" data-aos="fade-up" id="workflow">
+            <h2>🔄 How All 4 Technologies Work Together</h2>
+            <p>From physical mall visit to online ad delivery - the complete integrated workflow that gives you both customer journey tracking and targeted advertising capability.</p>
+
+            <div class="workflow-toggle">
+                <button class="workflow-btn active" onclick="showWorkflow('physical')">
+                    <i class="fas fa-store"></i> Physical Journey
+                </button>
+                <button class="workflow-btn" onclick="showWorkflow('online')">
+                    <i class="fas fa-ad"></i> Online Targeting
+                </button>
+                <button class="workflow-btn" onclick="showWorkflow('integrated')">
+                    <i class="fas fa-puzzle-piece"></i> Integrated Workflow
+                </button>
+            </div>
+
+            <!-- Physical Journey View -->
+            <div id="physical-view" class="workflow-visual">
+                <div class="workflow-steps">
+                    <div class="workflow-step-item">
+                        <div class="step-indicator">1</div>
+                        <div class="step-label">RF Detection</div>
+                        <div class="step-tech">RF Fingerprinting</div>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="workflow-step-item">
+                        <div class="step-indicator">2</div>
+                        <div class="step-label">Device ID</div>
+                        <div class="step-tech">Deep Learning</div>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="workflow-step-item">
+                        <div class="step-indicator">3</div>
+                        <div class="step-label">Journey Map</div>
+                        <div class="step-tech">Multi-sensor Fusion</div>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="workflow-step-item">
+                        <div class="step-indicator">4</div>
+                        <div class="step-label">Dwell Time</div>
+                        <div class="step-tech">Store Analytics</div>
+                    </div>
+                </div>
+
+                <div class="workflow-details">
+                    <h3 style="color: white; margin-bottom: 20px;">📍 Physical Customer Journey</h3>
+                    
+                    <div class="detail-row">
+                        <div class="detail-tech">RF Fingerprinting</div>
+                        <div class="detail-desc">Device detected at mall entrance, unique RF fingerprint captured (CFO: +2.3kHz, I/Q imbalance: 0.15)</div>
+                        <div class="detail-result">Device ID: RF_7F3A...</div>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-tech">Deep Learning</div>
+                        <div class="detail-desc">Device moves through mall, MAC changes 5 times, DL clusters all as same device (97.5% confidence)</div>
+                        <div class="detail-result">Cluster ID: DEV_7F3A</div>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-tech">Multi-sensor Fusion</div>
+                        <div class="detail-desc">5 sensors track device: Entrance (10:05), Store A (10:12), Store B (10:18-10:25), Food Court (10:30), Exit (10:45)</div>
+                        <div class="detail-result">Complete journey with 2m accuracy</div>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-tech">Store Analytics</div>
+                        <div class="detail-desc">Dwell time calculated: Store B = 7 minutes (high interest), Store A = 2 minutes (window shopping)</div>
+                        <div class="detail-result">Interest score: Store B = 85/100</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Online Targeting View (hidden initially) -->
+            <div id="online-view" class="workflow-visual" style="display: none;">
+                <div class="workflow-steps">
+                    <div class="workflow-step-item">
+                        <div class="step-indicator">1</div>
+                        <div class="step-label">Identity Match</div>
+                        <div class="step-tech">Telco Integration</div>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="workflow-step-item">
+                        <div class="step-indicator">2</div>
+                        <div class="step-label">Audience Build</div>
+                        <div class="step-tech">DSP Platform</div>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="workflow-step-item">
+                        <div class="step-indicator">3</div>
+                        <div class="step-label">Ad Delivery</div>
+                        <div class="step-tech">Cross-channel</div>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="workflow-step-item">
+                        <div class="step-indicator">4</div>
+                        <div class="step-label">Attribution</div>
+                        <div class="step-tech">Server-side</div>
+                    </div>
+                </div>
+
+                <div class="workflow-details">
+                    <h3 style="color: white; margin-bottom: 20px;">🎯 Online Ad Targeting</h3>
+                    
+                    <div class="detail-row">
+                        <div class="detail-tech">Telco Integration</div>
+                        <div class="detail-desc">RF fingerprint RF_7F3A matched with Airtel subscriber +91-98765-43210 in data clean room</div>
+                        <div class="detail-result">100% verified identity</div>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-tech">DSP Platform</div>
+                        <div class="detail-desc">Audience segment created: "Store B Visitors - High Interest" (dwell time >5 min)</div>
+                        <div class="detail-result">1,250 devices in segment</div>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-tech">Cross-channel Ad Delivery</div>
+                        <div class="detail-desc">Ads served on: Airtel Thanks app, YouTube, Instagram, Google Display Network</div>
+                        <div class="detail-result">Creative: "20% off at Store B - Limited Time"</div>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <div class="detail-tech">Server-side Attribution</div>
+                        <div class="detail-desc">Conversion API tracks when user clicks ad and visits store. 15% conversion rate, 4.2x ROAS</div>
+                        <div class="detail-result">98 conversions tracked</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Integrated Workflow View (hidden initially) -->
+            <div id="integrated-view" class="workflow-visual" style="display: none;">
+                <div style="position: relative; height: 400px;">
+                    <!-- This would be a complex SVG/Canvas visualization -->
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <div style="display: flex; align-items: center; gap: 20px;">
+                            <div style="width: 150px; color: #60a5fa;">PHYSICAL WORLD</div>
+                            <div style="flex: 1; height: 2px; background: linear-gradient(90deg, #60a5fa, #a78bfa);"></div>
+                            <div style="width: 150px; color: #f472b6; text-align: right;">DIGITAL WORLD</div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+                            <div>
+                                <div class="detail-row">
+                                    <div class="detail-tech">RF Fingerprinting</div>
+                                    <div class="detail-desc">Hardware-level unique ID</div>
+                                    <div class="detail-result">98.2% accuracy</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-tech">Deep Learning</div>
+                                    <div class="detail-desc">Clusters random MACs</div>
+                                    <div class="detail-result">97.5% accuracy</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-tech">Journey Tracking</div>
+                                    <div class="detail-desc">Store visits, dwell time</div>
+                                    <div class="detail-result">Sub-meter accuracy</div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="detail-row">
+                                    <div class="detail-tech">Telco Integration</div>
+                                    <div class="detail-desc">Matches to mobile number</div>
+                                    <div class="detail-result">100% verified</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-tech">DSP Platform</div>
+                                    <div class="detail-desc">Audience segments</div>
+                                    <div class="detail-result">Programmatic delivery</div>
+                                </div>
+                                <div class="detail-row">
+                                    <div class="detail-tech">Server-side</div>
+                                    <div class="detail-desc">Attribution & measurement</div>
+                                    <div class="detail-result">95%+ data capture</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 30px; padding: 20px; background: linear-gradient(135deg, rgba(96,165,250,0.2) 0%, rgba(167,139,250,0.2) 100%); border-radius: 15px;">
+                            <i class="fas fa-arrow-down" style="color: #60a5fa; font-size: 2rem;"></i>
+                            <h4 style="color: white; margin: 15px 0;">RESULT: Complete Offline-to-Online Solution</h4>
+                            <p style="color: #94a3b8;">Track 95% of mall visitors + Target 70% online + Measure attribution with 95% accuracy</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Cards -->
+            <div class="workflow-result">
+                <div class="result-card">
+                    <i class="fas fa-store"></i>
+                    <h4>Physical Tracking</h4>
+                    <p>95-98% of devices tracked through RF fingerprinting + deep learning clustering. Complete journey path with 2m accuracy and dwell time per store.</p>
+                </div>
+                <div class="result-card">
+                    <i class="fas fa-ad"></i>
+                    <h4>Online Targeting</h4>
+                    <p>60-70% of visitors matched to telco IDs for 100% accurate targeting. Remaining matched probabilistically to GAID/IDFA for 70-80% coverage.</p>
+                </div>
+                <div class="result-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Attribution</h4>
+                    <p>Server-side tracking captures 95%+ of conversions. Measure store visits from online ads, online sales from mall visits, and closed-loop ROI.</p>
+                </div>
+            </div>
+
+            <!-- Example Scenario -->
+            <div style="margin-top: 50px; padding: 30px; background: rgba(96,165,250,0.1); border-radius: 20px;">
+                <h3 style="color: white; margin-bottom: 20px;">📋 Real-World Example: Mall Customer Journey</h3>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+                    <div>
+                        <div style="font-weight: 700; color: #60a5fa;">10:05 AM</div>
+                        <div style="color: #94a3b8;">RF sensor detects device at Entrance A, fingerprint created</div>
+                    </div>
+                    <div>
+                        <div style="font-weight: 700; color: #a78bfa;">10:12 AM</div>
+                        <div style="color: #94a3b8;">Device near Store A (2 min dwell - low interest)</div>
+                    </div>
+                    <div>
+                        <div style="font-weight: 700; color: #f472b6;">10:18-10:25 AM</div>
+                        <div style="color: #94a3b8;">Device in Store B (7 min dwell - high interest in shoes)</div>
+                    </div>
+                    <div>
+                        <div style="font-weight: 700; color: #48bb78;">10:45 AM</div>
+                        <div style="color: #94a3b8;">Device exits, journey complete</div>
+                    </div>
+                </div>
+                <div style="margin-top: 30px; padding: 20px; background: rgba(0,0,0,0.3); border-radius: 15px;">
+                    <p style="color: white;"><strong>Next Day:</strong> User opens Airtel Thanks app → sees ad: "20% off on footwear at Store B - valid this weekend" → User visits mall again and purchases from Store B → Server-side tracking attributes conversion to the ad campaign.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- How They Work Together (Simplified View) -->
+        <div class="chart-container" data-aos="fade-up">
+            <h2 style="color: white; margin-bottom: 30px;">🔄 How the 4 Technologies Work Together</h2>
+            <div style="display: flex; justify-content: space-around; align-items: center; height: 300px;">
+                <div style="text-align: center;">
+                    <div style="width: 60px; height: 60px; background: #60a5fa; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">1</div>
+                    <p>RF Fingerprint</p>
+                </div>
+                <div style="font-size: 2rem; color: #60a5fa;">→</div>
+                <div style="text-align: center;">
+                    <div style="width: 60px; height: 60px; background: #a78bfa; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">2</div>
+                    <p>Deep Learning</p>
+                </div>
+                <div style="font-size: 2rem; color: #a78bfa;">→</div>
+                <div style="text-align: center;">
+                    <div style="width: 60px; height: 60px; background: #f472b6; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">3</div>
+                    <p>Telco Match</p>
+                </div>
+                <div style="font-size: 2rem; color: #f472b6;">→</div>
+                <div style="text-align: center;">
+                    <div style="width: 60px; height: 60px; background: #48bb78; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700;">4</div>
+                    <p>Server-side</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accuracy Meters -->
+        <div class="chart-container" data-aos="fade-up">
+            <h2 style="color: white; margin-bottom: 30px;">📊 Technology Accuracy Comparison</h2>
+            <div class="accuracy-meter">
+                <span class="meter-label">RF Fingerprinting</span>
+                <div class="meter-bar">
+                    <div class="meter-fill" style="width: 98.2%"></div>
+                </div>
+                <span class="meter-value">98.2%</span>
+            </div>
+            <div class="accuracy-meter">
+                <span class="meter-label">Deep Learning</span>
+                <div class="meter-bar">
+                    <div class="meter-fill" style="width: 97.5%"></div>
+                </div>
+                <span class="meter-value">97.5%</span>
+            </div>
+            <div class="accuracy-meter">
+                <span class="meter-label">Telco (when matched)</span>
+                <div class="meter-bar">
+                    <div class="meter-fill" style="width: 100%"></div>
+                </div>
+                <span class="meter-value">100%</span>
+            </div>
+            <div class="accuracy-meter">
+                <span class="meter-label">Server-side Attribution</span>
+                <div class="meter-bar">
+                    <div class="meter-fill" style="width: 95%"></div>
+                </div>
+                <span class="meter-value">95%+</span>
+            </div>
+        </div>
+
+        <!-- Technology Comparison Chart -->
+        <div class="chart-grid">
+            <div class="chart-container">
+                <canvas id="radarChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <canvas id="doughnutChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Coverage vs Accuracy -->
+        <div class="chart-container" data-aos="fade-up">
+            <canvas id="coverageChart"></canvas>
+        </div>
+
+        <!-- Timeline Section -->
+        <div class="workflow-section" data-aos="fade-up">
+            <h2>⏳ Technology Integration Timeline</h2>
+            <p>How these 4 technologies work together in real-time during a customer's mall visit</p>
+            
+            <div class="timeline">
+                <div class="timeline-item left" data-aos="fade-right">
+                    <div class="timeline-content">
+                        <h3 style="color: #60a5fa;">T+0: Device Detection</h3>
+                        <p>RF Fingerprinting captures unique hardware signature (CFO: +2.3kHz, I/Q imbalance: 0.15). Creates persistent device ID that won't change.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right" data-aos="fade-left">
+                    <div class="timeline-content">
+                        <h3 style="color: #a78bfa;">T+2-15 min: MAC Changes</h3>
+                        <p>Device randomizes MAC address. Deep Learning clustering recognizes behavioral patterns and links new MAC to existing fingerprint.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left" data-aos="fade-right">
+                    <div class="timeline-content">
+                        <h3 style="color: #f472b6;">T+30 min: Journey Complete</h3>
+                        <p>Multi-sensor fusion creates complete path: 5 stores visited, 8 min dwell in Store B (high interest). Data ready for matching.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right" data-aos="fade-left">
+                    <div class="timeline-content">
+                        <h3 style="color: #48bb78;">T+24 hours: Online Targeting</h3>
+                        <p>Telco matching identifies user. Audience segment created. Server-side tracking ready for attribution.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Technology Details -->
+    <div id="techModal" class="modal">
+        <div class="modal-content" id="modalContent">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Workflow toggle function
+        function showWorkflow(view) {
+            // Update button states
+            document.querySelectorAll('.workflow-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show selected view
+            document.getElementById('physical-view').style.display = 'none';
+            document.getElementById('online-view').style.display = 'none';
+            document.getElementById('integrated-view').style.display = 'none';
+            
+            if (view === 'physical') {
+                document.getElementById('physical-view').style.display = 'block';
+            } else if (view === 'online') {
+                document.getElementById('online-view').style.display = 'block';
+            } else if (view === 'integrated') {
+                document.getElementById('integrated-view').style.display = 'block';
+            }
+        }
+
+        // Initialize all charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Accuracy Comparison Chart
+            const ctx1 = document.getElementById('accuracyChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['RF Fingerprinting', 'Deep Learning', 'Telco Integration', 'Server-side Tracking'],
+                    datasets: [{
+                        label: 'Accuracy (%)',
+                        data: [98.2, 97.5, 100, 95],
+                        backgroundColor: [
+                            'rgba(96, 165, 250, 0.8)',
+                            'rgba(167, 139, 250, 0.8)',
+                            'rgba(244, 114, 182, 0.8)',
+                            'rgba(72, 187, 120, 0.8)'
+                        ],
+                        borderColor: [
+                            '#60a5fa',
+                            '#a78bfa',
+                            '#f472b6',
+                            '#48bb78'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Technology Accuracy Comparison',
+                            color: 'white',
+                            font: { size: 16, weight: 'bold' }
+                        },
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            ticks: { color: 'white' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: 'white' }
+                        }
+                    }
+                }
+            });
+
+            // Radar Chart
+            const ctx2 = document.getElementById('radarChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'radar',
+                data: {
+                    labels: ['Accuracy', 'Coverage', 'Privacy', 'Ease of Use', 'Cost Efficiency', 'Scalability'],
+                    datasets: [
+                        {
+                            label: 'RF Fingerprinting',
+                            data: [98, 95, 90, 70, 85, 95],
+                            borderColor: '#60a5fa',
+                            backgroundColor: 'rgba(96, 165, 250, 0.2)',
+                            pointBackgroundColor: '#60a5fa'
+                        },
+                        {
+                            label: 'Deep Learning',
+                            data: [97, 90, 85, 65, 80, 90],
+                            borderColor: '#a78bfa',
+                            backgroundColor: 'rgba(167, 139, 250, 0.2)',
+                            pointBackgroundColor: '#a78bfa'
+                        },
+                        {
+                            label: 'Telco Integration',
+                            data: [100, 65, 95, 60, 70, 85],
+                            borderColor: '#f472b6',
+                            backgroundColor: 'rgba(244, 114, 182, 0.2)',
+                            pointBackgroundColor: '#f472b6'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Technology Capabilities Radar',
+                            color: 'white'
+                        },
+                        legend: {
+                            labels: { color: 'white' }
+                        }
+                    },
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            pointLabels: { color: 'white' },
+                            ticks: { color: 'white' }
+                        }
+                    }
+                }
+            });
+
+            // Doughnut Chart
+            const ctx3 = document.getElementById('doughnutChart').getContext('2d');
+            new Chart(ctx3, {
+                type: 'doughnut',
+                data: {
+                    labels: ['RF Fingerprinting', 'Deep Learning', 'Telco Integration', 'Server-side'],
+                    datasets: [{
+                        data: [30, 25, 25, 20],
+                        backgroundColor: [
+                            '#60a5fa',
+                            '#a78bfa',
+                            '#f472b6',
+                            '#48bb78'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Technology Adoption Mix',
+                            color: 'white'
+                        },
+                        legend: {
+                            labels: { color: 'white' }
+                        }
+                    }
+                }
+            });
+
+            // Coverage vs Accuracy Chart
+            const ctx4 = document.getElementById('coverageChart').getContext('2d');
+            new Chart(ctx4, {
+                type: 'bubble',
+                data: {
+                    datasets: [
+                        {
+                            label: 'RF Fingerprinting',
+                            data: [{ x: 95, y: 98.2, r: 20 }],
+                            backgroundColor: 'rgba(96, 165, 250, 0.6)',
+                            borderColor: '#60a5fa'
+                        },
+                        {
+                            label: 'Deep Learning',
+                            data: [{ x: 90, y: 97.5, r: 18 }],
+                            backgroundColor: 'rgba(167, 139, 250, 0.6)',
+                            borderColor: '#a78bfa'
+                        },
+                        {
+                            label: 'Telco Integration',
+                            data: [{ x: 65, y: 100, r: 15 }],
+                            backgroundColor: 'rgba(244, 114, 182, 0.6)',
+                            borderColor: '#f472b6'
+                        },
+                        {
+                            label: 'Server-side',
+                            data: [{ x: 85, y: 95, r: 16 }],
+                            backgroundColor: 'rgba(72, 187, 120, 0.6)',
+                            borderColor: '#48bb78'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Coverage vs Accuracy (Bubble Size = Adoption)',
+                            color: 'white'
+                        },
+                        legend: {
+                            labels: { color: 'white' }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'Coverage (%)', color: 'white' },
+                            min: 50,
+                            max: 100,
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            ticks: { color: 'white' }
+                        },
+                        y: {
+                            title: { display: true, text: 'Accuracy (%)', color: 'white' },
+                            min: 90,
+                            max: 105,
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            ticks: { color: 'white' }
+                        }
+                    }
+                }
+            });
+        });
+
+        // Modal Functions
+        function openModal(tech) {
+            const modal = document.getElementById('techModal');
+            const body = document.getElementById('modalBody');
+            
+            let content = '';
+
+            if (tech === 'rf') {
+                content = `
+                    <h2 style="font-size: 3rem; margin-bottom: 20px;">📡 RF Fingerprinting</h2>
+                    
+                    <div style="background: linear-gradient(135deg, #60a5fa20 0%, #a78bfa20 100%); padding: 25px; border-radius: 20px; margin-bottom: 30px;">
+                        <span style="font-size: 1.5rem; font-weight: 700; color: #60a5fa;">98.2% Accuracy</span>
+                        <p style="color: #94a3b8; margin-top: 10px;">Bypasses MAC randomization completely by using hardware-level unique identifiers</p>
+                    </div>
+
+                    <h3 style="font-size: 2rem; margin: 40px 0 20px;">What is RF Fingerprinting?</h3>
+                    <p style="color: #94a3b8; line-height: 1.8;">Every wireless device has microscopic hardware imperfections during manufacturing - like a unique "fingerprint" in the radio frequency (RF) signals it transmits. These imperfections are impossible to fake or change through software.</p>
+
+                    <h3 style="font-size: 2rem; margin: 40px 0 20px;">The 3 Key RF Fingerprints</h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 30px 0;">
+                        <div style="background: rgba(255,255,255,0.02); padding: 25px; border-radius: 20px;">
+                            <div style="font-size: 2rem; color: #60a5fa; margin-bottom: 15px;">📊</div>
+                            <h4>Carrier Frequency Offset (CFO)</h4>
+                            <p style="color: #94a3b8;">Tiny variations in transmission frequency due to crystal oscillator imperfections. Each device has unique offset.</p>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.02); padding: 25px; border-radius: 20px;">
+                            <div style="font-size: 2rem; color: #a78bfa; margin-bottom: 15px;">📈</div>
+                            <h4>I/Q Imbalance</h4>
+                            <p style="color: #94a3b8;">Imperfections in signal modulation where In-phase (I) and Quadrature (Q) components don't match perfectly.</p>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.02); padding: 25px; border-radius: 20px;">
+                            <div style="font-size: 2rem; color: #f472b6; margin-bottom: 15px;">📉</div>
+                            <h4>Phase Noise</h4>
+                            <p style="color: #94a3b8;">Random variations in signal phase that follow device-specific patterns.</p>
+                        </div>
+                    </div>
+
+                    <h3 style="font-size: 2rem; margin: 40px 0 20px;">Step-by-Step Implementation</h3>
+                    
+                    <div class="step-container">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Hardware Deployment</h4>
+                                <p>Install BlePhasyr sensors ($10 each) or SDRs at mall entrances and key zones. These capture raw I/Q samples from passing devices.</p>
+                                <ul>
+                                    <li>Minimum 1 sensor per 500 sq ft</li>
+                                    <li>Place at 8-10 feet height</li>
+                                    <li>Synchronize via NTP for timing accuracy</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>I/Q Sample Capture</h4>
+                                <p>Configure sensors to capture raw I/Q samples from every device that comes within range.</p>
+                                <ul>
+                                    <li>Sample rate: 20-40 MHz for accurate CFO measurement</li>
+                                    <li>Capture duration: 50-100 microseconds per device</li>
+                                    <li>Store: Timestamp, RSSI, I/Q data, sensor ID</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Feature Extraction</h4>
+                                <p>Process raw I/Q samples to extract fingerprint features:</p>
+                                <ul>
+                                    <li>Calculate CFO using FFT-based frequency estimation</li>
+                                    <li>Compute I/Q imbalance from constellation diagrams</li>
+                                    <li>Analyze phase noise patterns using spectral analysis</li>
+                                    <li>Extract transient response characteristics</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Fingerprint Generation</h4>
+                                <p>Combine all features into a persistent 128-bit device fingerprint:</p>
+                                <ul>
+                                    <li>Hash: CFO (32 bits) + I/Q (32 bits) + Phase (32 bits) + Transient (32 bits)</li>
+                                    <li>Store in database with timestamp and location</li>
+                                    <li>This fingerprint remains constant even as MAC changes</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h4>Journey Tracking</h4>
+                                <p>As device moves through mall, multiple sensors detect same fingerprint:</p>
+                                <ul>
+                                    <li>Sensor A (Entrance): 10:05 AM - Device enters</li>
+                                    <li>Sensor B (Store X): 10:12 AM - Near Store X</li>
+                                    <li>Sensor C (Store Y): 10:18-10:25 AM - In Store Y (7 min dwell)</li>
+                                    <li>Sensor A (Exit): 10:45 AM - Device leaves</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">6</div>
+                            <div class="step-content">
+                                <h4>Online Matching</h4>
+                                <p>Use fingerprint to link with online identities:</p>
+                                <ul>
+                                    <li><strong>Telco Route:</strong> Match with Airtel/Jio subscriber data in clean room</li>
+                                    <li><strong>Data Broker:</strong> Probabilistic match to GAID/IDFA</li>
+                                    <li><strong>Identifier Bridging:</strong> Match with browser fingerprint</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: rgba(96, 165, 250, 0.1); padding: 30px; border-radius: 20px; margin-top: 40px;">
+                        <h4 style="color: white; margin-bottom: 15px;">🎯 How to Use for Ad Targeting</h4>
+                        <p style="color: #94a3b8;">1. Device fingerprint "7F3A..." visits Store A for 8 minutes</p>
+                        <p style="color: #94a3b8;">2. Match fingerprint to telco subscriber +91-98765-43210</p>
+                        <p style="color: #94a3b8;">3. Upload to Airtel Ads DSP with segment "Store A Visitors"</p>
+                        <p style="color: #94a3b8;">4. User sees ad: "20% off at Store A" on Airtel Thanks app</p>
+                        <p style="color: #94a3b8;">5. Track store visit conversion via server-side API</p>
+                    </div>
+                `;
+            } else if (tech === 'dl') {
+                content = `
+                    <h2 style="font-size: 3rem; margin-bottom: 20px;">🧠 Deep Learning Clustering</h2>
+                    
+                    <div style="background: linear-gradient(135deg, #60a5fa20 0%, #a78bfa20 100%); padding: 25px; border-radius: 20px; margin-bottom: 30px;">
+                        <span style="font-size: 1.5rem; font-weight: 700; color: #a78bfa;">97.5% Accuracy</span>
+                        <p style="color: #94a3b8; margin-top: 10px;">Uses neural networks to cluster random MAC addresses that belong to same device</p>
+                    </div>
+
+                    <h3 style="font-size: 2rem; margin: 40px 0 20px;">What is Deep Learning Clustering?</h3>
+                    <p style="color: #94a3b8; line-height: 1.8;">When devices randomize their MAC addresses every few minutes, they leave behavioral patterns. Deep learning models analyze these patterns to determine that MAC address A (10:05 AM) and MAC address B (10:10 AM) are actually the same physical device.</p>
+
+                    <h3 style="font-size: 2rem; margin: 40px 0 20px;">The CNN-LSTM Architecture</h3>
+                    
+                    <div style="background: rgba(255,255,255,0.02); padding: 30px; border-radius: 20px; margin: 30px 0;">
+                        <pre style="color: #94a3b8; overflow-x: auto;">
+Input Layer (Sequence of signal observations)
+    ↓
+CNN Layers (Extract spatial patterns)
+    ↓
+Pooling Layers (Reduce dimensionality)
+    ↓
+LSTM Layers (Learn temporal dependencies)
+    ↓
+Attention Mechanism (Focus on important patterns)
+    ↓
+Dense Layers (Combine features)
+    ↓
+Output Layer (Probability same device)
+                        </pre>
+                    </div>
+
+                    <h3 style="font-size: 2rem; margin: 40px 0 20px;">Step-by-Step Implementation</h3>
+                    
+                    <div class="step-container">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Data Collection</h4>
+                                <p>Deploy sensors to capture from each probe request:</p>
+                                <ul>
+                                    <li>Randomized MAC address (changes every 2-15 minutes)</li>
+                                    <li>Probed SSIDs (list of networks device is looking for)</li>
+                                    <li>Signal strength (RSSI) from multiple sensors</li>
+                                    <li>Timestamp (microsecond precision)</li>
+                                    <li>Supported data rates and capabilities</li>
+                                    <li>Device manufacturer info</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Feature Engineering</h4>
+                                <p>Create feature vectors for clustering:</p>
+                                <ul>
+                                    <li><strong>SSID Similarity:</strong> Jaccard similarity between probed network lists</li>
+                                    <li><strong>Signal Vector:</strong> RSSI readings from all sensors</li>
+                                    <li><strong>Temporal Features:</strong> Time differences, appearance patterns</li>
+                                    <li><strong>Device Capabilities:</strong> Supported Wi-Fi standards, data rates</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Model Training</h4>
+                                <p>Train CNN-LSTM on labeled data:</p>
+                                <ul>
+                                    <li>Dataset: 10 million+ signal sequences</li>
+                                    <li>CNN layers: 2-3 layers with 64-128 filters</li>
+                                    <li>LSTM layers: 2 layers with 128-256 units</li>
+                                    <li>Loss function: Binary cross-entropy + Contrastive loss</li>
+                                    <li>Optimizer: Adam with learning rate 0.001</li>
+                                    <li>Epochs: 50-100 with early stopping</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Real-time Clustering</h4>
+                                <p>Apply model to live data stream:</p>
+                                <ul>
+                                    <li>When new signal appears, compare with recent observations</li>
+                                    <li>Model outputs probability that they're same device</li>
+                                    <li>If probability >0.95, assign to same cluster</li>
+                                    <li>Assign persistent cluster ID (e.g., "DEVICE_7F3A")</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h4>Journey Reconstruction</h4>
+                                <p>Track cluster across sensors:</p>
+                                <ul>
+                                    <li>10:05 AM: MAC_A at Sensor 1 (cluster created)</li>
+                                    <li>10:08 AM: MAC_B at Sensor 2 (98% match to cluster)</li>
+                                    <li>10:12 AM: MAC_C at Sensor 3 (97% match to cluster)</li>
+                                    <li>Result: Complete journey path with 5-second accuracy</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">6</div>
+                            <div class="step-content">
+                                <h4>Integration with Other Technologies</h4>
+                                <p>Pass cluster ID to:</p>
+                                <ul>
+                                    <li><strong>RF Fingerprinting:</strong> Validate matches with hardware fingerprint</li>
+                                    <li><strong>Telco Integration:</strong> Match cluster with subscriber data</li>
+                                    <li><strong>Server-side:</strong> Track attribution using cluster ID</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; border-radius: 20px; margin-top: 40px;">
+                        <h4 style="color: white; margin-bottom: 15px;">📊 Model Performance Metrics</h4>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                            <div>
+                                <div style="font-size: 2rem; color: white;">98.2%</div>
+                                <div style="color: rgba(255,255,255,0.8);">Precision</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 2rem; color: white;">97.5%</div>
+                                <div style="color: rgba(255,255,255,0.8);">Recall</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 2rem; color: white;">97.8%</div>
+                                <div style="color: rgba(255,255,255,0.8);">F1 Score</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (tech === 'telco') {
+                content = `
+                    <h2 style="font-size: 3rem; margin-bottom: 20px;">📱 Telco Integration</h2>
+                    
+                    <div style="background: linear-gradient(135deg, #60a5fa20 0%, #a78bfa20 100%); padding: 25px; border-radius: 20px; margin-bottom: 30px;">
+                        <span style="font-size: 1.5rem; font-weight: 700; color: #f472b6;">100% Verified Accuracy</span>
+                        <p style="color: #94a3b8; margin-top: 10px;">Coverage: 60-70% of Indian mobile users (Jio + Airtel + VI)</p>
+                    </div>
+
+                    <h3 style="font-size: 2rem; margin: 40px 0 20px;">What is Telco Integration?</h3>
+                    <p style="color: #94a3b8; line-height: 1.8;">Direct partnership with telecom operators to match mall device fingerprints with actual subscriber data. This is the only method that provides deterministic (100% accurate) identification.</p>
+
+                    <h3 style="font-size: 2rem; margin: 40px 0 20px;">Indian Telco Landscape</h3>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 30px 0;">
+                        <div style="background: rgba(255,255,255,0.02); padding: 25px; border-radius: 20px;">
+                            <div style="font-size: 2rem; color: #60a5fa; margin-bottom: 15px;">📱</div>
+                            <h4>Jio</h4>
+                            <div style="font-size: 2rem; font-weight: 700; color: white;">400M+</div>
+                            <p style="color: #94a3b8;">Subscribers</p>
+                            <p style="color: #94a3b8; margin-top: 10px;">Platform: JioAdMart</p>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.02); padding: 25px; border-radius: 20px;">
+                            <div style="font-size: 2rem; color: #a78bfa; margin-bottom: 15px;">📱</div>
+                            <h4>Airtel</h4>
+                            <div style="font-size: 2rem; font-weight: 700; color: white;">350M+</div>
+                            <p style="color: #94a3b8;">Subscribers</p>
+                            <p style="color: #94a3b8; margin-top: 10px;">Platform: Airtel Ads</p>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.02); padding: 25px; border-radius: 20px;">
+                            <div style="font-size: 2rem; color: #f472b6; margin-bottom: 15px;">📱</div>
+                            <h4>VI (Vodafone Idea)</h4>
+                            <div style="font-size: 2rem; font-weight: 700; color: white;">243M+</div>
+                            <p style="color: #94a3b8;">Subscribers</p>
+                            <p style="color: #94a3b8; margin-top: 10px;">Platform: TorcAI</p>
+                        </div>
+                    </div>
+
+                    <h3 style="font-size: 2rem; margin: 40px 0 20px;">Step-by-Step Implementation</h3>
+                    
+                    <div class="step-container">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Choose Telco Partner</h4>
+                                <p>Contact enterprise teams of target operators:</p>
+                                <ul>
+                                    <li><strong>Airtel Ads:</strong> enterprise.airtel.com/ads</li>
+                                    <li><strong>VI Ads (TorcAI):</strong> torcai.vi.com</li>
+                                    <li><strong>JioAdMart:</strong> jioadmart.jio.com</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Data Clean Room Setup</h4>
+                                <p>Create privacy-compliant matching environment:</p>
+                                <ul>
+                                    <li>Secure, isolated cloud environment</li>
+                                    <li>Both parties bring anonymized data</li>
+                                    <li>Match on: location + timestamp + device fingerprint</li>
+                                    <li>Only matched IDs are revealed (no raw data sharing)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Data Preparation</h4>
+                                <p>Prepare your mall data:</p>
+                                <ul>
+                                    <li>Device fingerprints (from RF + Deep Learning)</li>
+                                    <li>Timestamp of each detection</li>
+                                    <li>Sensor location (store/zone)</li>
+                                    <li>Dwell time calculations</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Matching Process</h4>
+                                <p>In clean room, match on:</p>
+                                <ul>
+                                    <li>Same location (within 50m radius)</li>
+                                    <li>Same time window (within 5 minutes)</li>
+                                    <li>Device present for similar duration</li>
+                                    <li>Result: Mall fingerprint → Mobile number</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h4>DSP Integration</h4>
+                                <p>Upload matched segments to telco DSP:</p>
+                                <ul>
+                                    <li>Create audience: "Store A Visitors - High Dwell Time"</li>
+                                    <li>Define: Visited Store A, stayed >5 minutes</li>
+                                    <li>Set campaign parameters (frequency, budget, creative)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">6</div>
+                            <div class="step-content">
+                                <h4>Campaign Execution</h4>
+                                <p>Telco shows ads on their properties:</p>
+                                <ul>
+                                    <li>Airtel Thanks app (banner, video, native ads)</li>
+                                    <li>VI app and Vi Movies & TV</li>
+                                    <li>JioCinema, JioSaavn, JioTV</li>
+                                    <li>Partner apps in telco ad network</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%); padding: 30px; border-radius: 20px; margin-top: 40px;">
+                        <h4 style="color: white; margin-bottom: 15px;">🎯 Example Campaign</h4>
+                        <p style="color: white;">1. Mall sensors detect 1,000 devices in Store A</p>
+                        <p style="color: white;">2. Clean room matches 650 devices to Airtel subscribers</p>
+                        <p style="color: white;">3. Create segment "Store A Visitors" in Airtel Ads</p>
+                        <p style="color: white;">4. Launch campaign: "20% off on next visit to Store A"</p>
+                        <p style="color: white;">5. 15% conversion rate, 98 visitors return within 7 days</p>
+                    </div>
+                `;
+            } else if (tech === 'server') {
+                content = `
+                    <h2 style="font-size: 3rem; margin-bottom: 20px;">🔄 Server-side Tracking</h2>
+                    
+                    <div style="background: linear-gradient(135deg, #60a5fa20 0%, #a78bfa20 100%); padding: 25px; border-radius: 20px; margin-bottom: 30px;">
+                        <span style="font-size: 1.5rem; font-weight: 700; color: #48bb78;">95%+ Attribution Accuracy</span>
+                        <p style="color: #94a3b8; margin-top: 10px;">Bypasses ad blockers, ITP, and browser restrictions</p>
+                    </div>
+
+                    <h3 style="font-size: 2rem; margin: 40px 0 20px;">What is Server-side Tracking?</h3>
+                    <p style="color: #94a3b8; line-height: 1.8;">Traditional tracking uses client-side pixels that run in the browser - these get blocked by ad blockers (30-40% block rate). Server-side tracking sends data directly from your server to ad platforms, achieving 95%+ data capture.</p>
+
+                    <h3 style="font-size: 2rem; margin: 40px 0 20px;">Client-side vs Server-side</h3>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 30px 0;">
+                        <div style="background: rgba(255,255,255,0.02); padding: 25px; border-radius: 20px;">
+                            <h4 style="color: #ef4444;">❌ Client-side (Pixels)</h4>
+                            <ul style="color: #94a3b8; margin-top: 15px;">
+                                <li>30-40% blocked by ad blockers</li>
+                                <li>Affected by ITP (Intelligent Tracking Prevention)</li>
+                                <li>Cookie deletion reduces accuracy</li>
+                                <li>Browser privacy features block</li>
+                                <li>Slower page load</li>
+                            </ul>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.02); padding: 25px; border-radius: 20px;">
+                            <h4 style="color: #48bb78;">✅ Server-side (APIs)</h4>
+                            <ul style="color: #94a3b8; margin-top: 15px;">
+                                <li>95%+ data capture</li>
+                                <li>Bypasses ad blockers completely</li>
+                                <li>Not affected by ITP</li>
+                                <li>No cookie deletion issues</li>
+                                <li>Faster page load</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3 style="font-size: 2rem; margin: 40px 0 20px;">Step-by-Step Implementation</h3>
+                    
+                    <div class="step-container">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Choose Tools</h4>
+                                <p>Select server-side tracking platform:</p>
+                                <ul>
+                                    <li><strong>PIMMS:</strong> Free plan, server-side container</li>
+                                    <li><strong>Switchy:</strong> $39-47/mo, easy integration</li>
+                                    <li><strong>Stape:</strong> $29-99/mo, GTM server-side</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Set Up Conversion APIs</h4>
+                                <p>Implement platform-specific APIs:</p>
+                                <ul>
+                                    <li><strong>Meta:</strong> Conversion API (CAPI)</li>
+                                    <li><strong>Google:</strong> Enhanced Conversions API</li>
+                                    <li><strong>LinkedIn:</strong> Conversion API</li>
+                                    <li><strong>Snap:</strong> Conversions API</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Configure Event Mapping</h4>
+                                <p>Map offline events to online conversions:</p>
+                                <ul>
+                                    <li>Mall visit → "ViewContent" event</li>
+                                    <li>Store entry → "AddToCart" event</li>
+                                    <li>Dwell time >5 min → "Purchase" event (qualified lead)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Server-side Tag Management</h4>
+                                <p>Deploy server-side GTM or similar:</p>
+                                <ul>
+                                    <li>Host on cloud (AWS/GCP/Azure)</li>
+                                    <li>Forward events to multiple endpoints</li>
+                                    <li>Control data before sending</li>
+                                    <li>Add custom transformations</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h4>Attribution Setup</h4>
+                                <p>Connect offline to online:</p>
+                                <ul>
+                                    <li>When user clicks ad → store visit = track</li>
+                                    <li>When user visits store → online retarget = track</li>
+                                    <li>Use deterministic IDs where available</li>
+                                    <li>Fallback to probabilistic modeling</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">6</div>
+                            <div class="step-content">
+                                <h4>Measurement & Optimization</h4>
+                                <p>Track key metrics:</p>
+                                <ul>
+                                    <li>Store visit lift from online ads</li>
+                                    <li>Online conversion from mall visitors</li>
+                                    <li>ROAS (Return on Ad Spend)</li>
+                                    <li>Incrementality testing</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%); padding: 30px; border-radius: 20px; margin-top: 40px;">
+                        <h4 style="color: white; margin-bottom: 15px;">📈 Expected Results</h4>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                            <div>
+                                <div style="font-size: 2rem; color: white;">95%+</div>
+                                <div style="color: rgba(255,255,255,0.8);">Data Capture</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 2rem; color: white;">40%</div>
+                                <div style="color: rgba(255,255,255,0.8);">More Conversions</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 2rem; color: white;">30%</div>
+                                <div style="color: rgba(255,255,255,0.8);">Lower CPA</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            modalBody.innerHTML = content;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('techModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('techModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+    </script>
+</body>
+</html>
